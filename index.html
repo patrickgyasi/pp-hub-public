@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07140f">
+  <meta name="description" content="PP HUB is a growing technology platform exploring software, digital solutions, data and technology partnerships.">
+  <title>PP HUB | Technology. Data. Innovation.</title>
+
+  <style>
+    :root {
+      --background: #07140f;
+      --surface: #0d2118;
+      --surface-light: #132c20;
+      --green: #65ffbd;
+      --text: #f1f7f3;
+      --muted: #a2b8aa;
+      --border: #244936;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(7, 20, 15, .96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--green);
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .hero {
+      padding: 105px 0 90px;
+      background:
+        radial-gradient(ellipse at 80% 20%, #17452e 0%, transparent 48%),
+        var(--background);
+    }
+
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 18px 0;
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+    }
+
+    h1 span { color: var(--green); }
+
+    .hero-copy {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 21px;
+      border: 1px solid var(--green);
+      border-radius: 5px;
+      color: var(--background);
+      background: var(--green);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .button.secondary {
+      color: var(--green);
+      background: transparent;
+    }
+
+    section { padding: 75px 0; }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      margin: 8px 0 12px;
+      font-size: clamp(27px, 5vw, 39px);
+    }
+
+    .section-heading p,
+    .card p {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 25px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .card h3 { margin-top: 0; color: var(--green); }
+
+    .status {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 9px;
+      border: 1px solid #41664f;
+      border-radius: 20px;
+      color: var(--green);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, #102b1d, #0b1b13);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .partnership {
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    footer {
+      padding: 35px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    @media (max-width: 650px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+      .nav-links { gap: 13px; }
+      .hero { padding: 75px 0 65px; }
+      section { padding: 55px 0; }
+      .hero-copy { font-size: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#home">PP HUB</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#divisions">Divisions</a>
+      <a href="#projects">Projects</a>
+      <a href="#partnerships">Partnerships</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">A PPH_PRIVATE initiative</div>
+      <h1>Technology.<br><span>Data. Innovation.</span></h1>
+      <p class="hero-copy">
+        PP HUB is a growing technology platform exploring software
+        development, digital solutions, information systems and useful
+        technology resources.
+      </p>
+      <div class="actions">
+        <a class="button" href="#projects">Explore our projects</a>
+        <a class="button secondary" href="#about">Discover PP HUB</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">About us</div>
+        <h2>Building useful digital experiences</h2>
+        <p>
+          PP HUB is being developed as a platform for connected digital
+          services and independently managed applications. Our goal is to
+          build practical technology solutions through modular development,
+          responsible data integration and strategic partnerships.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlight" id="divisions">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Our structure</div>
+        <h2>Areas of development</h2>
+        <p>
+          These divisions and initiatives are at different stages of development
+          within the wider PPH_PRIVATE vision. Public services will become
+          available as they are developed and approved for release.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>PP HUB Discovery</h3>
+          <p>Discover products, compare recommendations and explore deals and promotional offers.</p>
+          <span class="status">In Development</span>
+        </article>
+
+        <article class="card">
+          <h3>SmartPay Service</h3>
+          <p>Upcoming digital payment and financial services.</p>
+          <span class="status">Upcoming</span>
+        </article>
+
+        <article class="card">
+          <h3>Digital Media &amp; Resources</h3>
+          <p>Planned music, videos, movies, eBooks and other digital resources, subject to content permissions and provider agreements.</p>
+          <span class="status">Upcoming</span>
+        </article>
+
+        <article class="card">
+          <h3>PP Store</h3>
+          <p>Discover Android, Windows and web applications, software and digital tools.</p>
+          <span class="status">Upcoming</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Featured project</div>
+        <h2>World Atlas</h2>
+        <p>
+          An independently structured application within the PP HUB
+          ecosystem, focused on country information and data exploration.
+          It is being designed to maintain its own data architecture and
+          connect to external information providers through controlled
+          integrations.
+        </p>
+        <span class="status">In Development</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Technology resources</h3>
+          <p>
+            Practical information, tutorials and resources covering
+            software, APIs and digital development.
+          </p>
+          <span class="status">Upcoming</span>
+        </article>
+
+        <article class="card">
+          <h3>Digital solutions</h3>
+          <p>
+            Future tools and applications designed to address practical
+            digital needs.
+          </p>
+          <span class="status">Upcoming</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlight" id="partnerships">
+    <div class="container">
+      <div class="partnership">
+        <div class="eyebrow">Work with PP HUB</div>
+        <h2>Advertising & Partnerships</h2>
+        <p class="hero-copy">
+          We welcome conversations with technology providers, developers,
+          businesses and organisations interested in relevant collaborations.
+        </p>
+        <p>
+          Potential opportunities include affiliate partnerships,
+          sponsored educational content, technology collaborations and
+          digital service promotions.
+        </p>
+        <p>
+          Sponsored material and affiliate relationships will be clearly
+          disclosed. All partnerships and advertising are subject to review.
+        </p>
+        <span class="status">Partnership programme being developed</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div><strong>PP HUB</strong> — A PPH_PRIVATE initiative</div>
+    <div>© <span id="year"></span> PP HUB. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
