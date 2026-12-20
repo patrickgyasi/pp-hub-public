@@ -202,10 +202,274 @@
       section { padding: 55px 0; }
       .hero-copy { font-size: 16px; }
     }
+  
+/* PP HUB CINEMATIC WELCOME GATE */
+#pphub-welcome-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff8e8;
+  background: #080d0b;
+  isolation: isolate;
+}
+#pphub-welcome-gate[hidden] { display: none; }
+#pphub-welcome-gate * { box-sizing: border-box; }
+.gate-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 48%, #a8793b55, transparent 35%),
+    linear-gradient(#111a16 0%, #273326 48%, #080d0b 100%);
+}
+.gate-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 44%, #e6b96b55, transparent 30%),
+    linear-gradient(90deg, #080d0b99, transparent 50%, #080d0b99);
+}
+.gate-floor {
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  width: 120%;
+  height: 37%;
+  background: linear-gradient(180deg,#51402a,#171b14 75%);
+  clip-path: polygon(20% 0,80% 0,100% 100%,0 100%);
+}
+.gate-arch {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+  width: min(76vw,680px);
+  height: 83%;
+  border: clamp(12px,3vw,30px) solid #80613c;
+  border-bottom: 0;
+  border-radius: 48% 48% 0 0;
+  box-shadow: inset 0 0 35px #000, 0 0 45px #0009;
+}
+.gate-arch:before {
+  content:"";
+  position:absolute;
+  inset: 5% 8% 0;
+  border: 3px solid #c19a5e66;
+  border-bottom:0;
+  border-radius:48% 48% 0 0;
+}
+.gate-doorway {
+  position:absolute;
+  left:50%;
+  top:25%;
+  bottom:0;
+  width:45%;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,#e7b76b55,#11150f 68%);
+  overflow:hidden;
+}
+.gate-door {
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50%;
+  background:linear-gradient(90deg,#473522,#a17a49 48%,#392a1b);
+  border:3px solid #c29a60;
+  transition:transform 2.4s cubic-bezier(.2,.75,.2,1);
+}
+.gate-door.left {left:0; transform-origin:left;}
+.gate-door.right {right:0; transform-origin:right;}
+#pphub-welcome-gate.opening .gate-door.left {transform:perspective(700px) rotateY(-105deg);}
+#pphub-welcome-gate.opening .gate-door.right {transform:perspective(700px) rotateY(105deg);}
+.gate-warrior {
+  position:absolute;
+  bottom:18%;
+  width:clamp(42px,7vw,76px);
+  height:clamp(145px,28vh,245px);
+  z-index:2;
+  background:linear-gradient(90deg,#080b09,#34382c 45%,#090c09);
+  border-radius:42% 42% 12% 12%;
+  box-shadow:0 0 30px #000;
+}
+.gate-warrior:before {
+  content:"";
+  position:absolute;
+  width:48%;
+  aspect-ratio:1;
+  left:26%;
+  top:-17%;
+  border-radius:50%;
+  background:#28291f;
+  box-shadow:0 -9px 0 #9a7548;
+}
+.gate-warrior:after {
+  content:"";
+  position:absolute;
+  width:3px;
+  height:150%;
+  left:110%;
+  top:-22%;
+  background:linear-gradient(#d9c18b,#554329);
+  transform:rotate(5deg);
+  box-shadow:0 0 8px #d8b36b66;
+}
+.gate-warrior.left {left:12%;}
+.gate-warrior.right {right:12%; transform:scaleX(-1);}
+.gate-content {
+  position:relative;
+  z-index:4;
+  width:min(760px,88%);
+  text-align:center;
+  padding:30px 18px;
+  margin-top:5vh;
+  text-shadow:0 3px 18px #000;
+}
+.gate-kicker {
+  color:#e3bd7d;
+  letter-spacing:4px;
+  font-size:11px;
+  text-transform:uppercase;
+}
+.gate-content h1 {
+  max-width:none;
+  margin:18px auto;
+  font-family:Georgia,serif;
+  font-size:clamp(34px,7vw,68px);
+  line-height:1.08;
+  letter-spacing:0;
+  color:#fff2d5;
+}
+.gate-content p {
+  color:#e7d9bd;
+  font-family:Georgia,serif;
+  font-size:clamp(17px,3vw,23px);
+}
+.gate-controls {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
+}
+.gate-action {
+  cursor:pointer;
+  border:1px solid #d4ae70;
+  background:#a77c43;
+  color:#fff9ec;
+  padding:13px 22px;
+  border-radius:3px;
+  font-weight:bold;
+}
+.gate-action.secondary {background:#111a16cc;}
+.gate-stage {display:none; animation:gateReveal 1s ease both;}
+.gate-stage.active {display:block;}
+.gate-stage h1 {animation:gateRise 1.3s ease both;}
+.gate-sound {
+  position:absolute;
+  z-index:5;
+  top:18px;
+  right:18px;
+  border:1px solid #d4ae7088;
+  background:#10150dcc;
+  color:#fff;
+  border-radius:30px;
+  padding:9px 13px;
+  cursor:pointer;
+}
+.gate-skip {
+  position:absolute;
+  z-index:5;
+  top:18px;
+  left:18px;
+  border:1px solid #d4ae7088;
+  background:#10150dcc;
+  color:#fff;
+  border-radius:30px;
+  padding:9px 13px;
+  cursor:pointer;
+}
+@keyframes gateReveal {
+  from {opacity:0; transform:translateY(18px);}
+  to {opacity:1; transform:translateY(0);}
+}
+@keyframes gateRise {
+  from {opacity:0; transform:translateY(25px);}
+  to {opacity:1; transform:translateY(0);}
+}
+@media(max-width:600px) {
+  .gate-arch {width:88vw; top:14%;}
+  .gate-warrior.left {left:4%;}
+  .gate-warrior.right {right:4%;}
+  .gate-warrior {bottom:14%; opacity:.9;}
+  .gate-content {margin-top:10vh;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .gate-stage,.gate-content h1 {animation:none;}
+  .gate-door {transition:none;}
+}
+
   </style>
 </head>
 
 <body>
+
+<div id="pphub-welcome-gate" role="dialog" aria-modal="true"
+     aria-label="PP HUB welcome experience">
+  <div class="gate-scene" aria-hidden="true">
+    <div class="gate-sky"></div>
+    <div class="gate-floor"></div>
+    <div class="gate-arch"></div>
+    <div class="gate-doorway">
+      <div class="gate-door left"></div>
+      <div class="gate-door right"></div>
+    </div>
+    <div class="gate-warrior left"></div>
+    <div class="gate-warrior right"></div>
+  </div>
+
+  <button class="gate-skip" id="gate-skip" type="button">Skip intro</button>
+  <button class="gate-sound" id="gate-sound" type="button"
+          aria-pressed="false">Sound: Off</button>
+
+  <div class="gate-content">
+    <div class="gate-stage active" id="gate-stage-one">
+      <div class="gate-kicker">PPH_PRIVATE presents</div>
+      <h1>Welcome to your space.</h1>
+      <p>A place to discover, connect and begin your journey.</p>
+      <div class="gate-controls">
+        <button class="gate-action" id="gate-approach" type="button">
+          Enter the gateway
+        </button>
+      </div>
+    </div>
+
+    <div class="gate-stage" id="gate-stage-two">
+      <div class="gate-kicker">The gateway awaits</div>
+      <h1>The way is opening.</h1>
+      <p>Proceed between the guardians.</p>
+      <div class="gate-controls">
+        <button class="gate-action" id="gate-open" type="button">
+          Open the gate
+        </button>
+      </div>
+    </div>
+
+    <div class="gate-stage" id="gate-stage-three">
+      <div class="gate-kicker">The central hall</div>
+      <h1>Your journey begins here.</h1>
+      <p>Please kindly click on any of the divisions to begin your journey.</p>
+      <div class="gate-controls">
+        <button class="gate-action" id="gate-enter" type="button">
+          Enter Discovery Gallery
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <header>
   <nav class="container">
@@ -361,6 +625,54 @@
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  (() => {
+    const gate = document.getElementById("pphub-welcome-gate");
+    if (!gate) return;
+
+    const stages = [
+      document.getElementById("gate-stage-one"),
+      document.getElementById("gate-stage-two"),
+      document.getElementById("gate-stage-three")
+    ];
+
+    function showStage(index) {
+      stages.forEach((stage, i) => {
+        stage.classList.toggle("active", i === index);
+      });
+    }
+
+    document.getElementById("gate-approach").addEventListener("click", () => {
+      showStage(1);
+    });
+
+    document.getElementById("gate-open").addEventListener("click", () => {
+      gate.classList.add("opening");
+      window.setTimeout(() => showStage(2), 1700);
+    });
+
+    function enterGallery() {
+      gate.style.opacity = "0";
+      gate.style.transition = "opacity 1.2s ease";
+      window.setTimeout(() => {
+        gate.hidden = true;
+        document.body.style.overflow = "";
+      }, 1250);
+    }
+
+    document.getElementById("gate-enter").addEventListener("click", enterGallery);
+    document.getElementById("gate-skip").addEventListener("click", enterGallery);
+
+    document.getElementById("gate-sound").addEventListener("click", event => {
+      const button = event.currentTarget;
+      const enabled = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!enabled));
+      button.textContent = enabled ? "Sound: Off" : "Sound: On";
+      // Audio will be connected when approved sound assets are added.
+    });
+
+    document.body.style.overflow = "hidden";
+  })();
 </script>
 
 </body>
