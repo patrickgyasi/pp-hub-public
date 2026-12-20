@@ -203,212 +203,200 @@
       .hero-copy { font-size: 16px; }
     }
   
-/* PP HUB CINEMATIC WELCOME GATE */
-#pphub-welcome-gate {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  color: #fff8e8;
-  background: #080d0b;
-  isolation: isolate;
-}
-#pphub-welcome-gate[hidden] { display: none; }
-#pphub-welcome-gate * { box-sizing: border-box; }
-.gate-scene {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 48%, #a8793b55, transparent 35%),
-    linear-gradient(#111a16 0%, #273326 48%, #080d0b 100%);
-}
-.gate-sky {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 44%, #e6b96b55, transparent 30%),
-    linear-gradient(90deg, #080d0b99, transparent 50%, #080d0b99);
-}
-.gate-floor {
-  position: absolute;
-  bottom: 0;
-  left: -10%;
-  width: 120%;
-  height: 37%;
-  background: linear-gradient(180deg,#51402a,#171b14 75%);
-  clip-path: polygon(20% 0,80% 0,100% 100%,0 100%);
-}
-.gate-arch {
-  position: absolute;
-  left: 50%;
-  top: 8%;
-  transform: translateX(-50%);
-  width: min(76vw,680px);
-  height: 83%;
-  border: clamp(12px,3vw,30px) solid #80613c;
-  border-bottom: 0;
-  border-radius: 48% 48% 0 0;
-  box-shadow: inset 0 0 35px #000, 0 0 45px #0009;
-}
-.gate-arch:before {
-  content:"";
-  position:absolute;
-  inset: 5% 8% 0;
-  border: 3px solid #c19a5e66;
-  border-bottom:0;
-  border-radius:48% 48% 0 0;
-}
-.gate-doorway {
-  position:absolute;
-  left:50%;
-  top:25%;
-  bottom:0;
-  width:45%;
-  transform:translateX(-50%);
-  background:radial-gradient(ellipse at center,#e7b76b55,#11150f 68%);
+
+/* PP HUB SUPERNATURAL ECOSYSTEM EXPERIENCE */
+#pphub-welcome-gate,
+#pphub-ecosystem-hall {
+  position:fixed;
+  inset:0;
+  z-index:9999;
   overflow:hidden;
+  color:#fff;
+  background:#06100f;
+  isolation:isolate;
 }
-.gate-door {
+#pphub-welcome-gate[hidden],
+#pphub-ecosystem-hall[hidden] {display:none!important;}
+
+.eco-scene-image {
   position:absolute;
-  top:0;
-  bottom:0;
-  width:50%;
-  background:linear-gradient(90deg,#473522,#a17a49 48%,#392a1b);
-  border:3px solid #c29a60;
-  transition:transform 2.4s cubic-bezier(.2,.75,.2,1);
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
 }
-.gate-door.left {left:0; transform-origin:left;}
-.gate-door.right {right:0; transform-origin:right;}
-#pphub-welcome-gate.opening .gate-door.left {transform:perspective(700px) rotateY(-105deg);}
-#pphub-welcome-gate.opening .gate-door.right {transform:perspective(700px) rotateY(105deg);}
-.gate-warrior {
+.eco-shade {
   position:absolute;
-  bottom:18%;
-  width:clamp(42px,7vw,76px);
-  height:clamp(145px,28vh,245px);
+  inset:0;
+  background:linear-gradient(180deg,rgba(2,8,12,.35),rgba(2,8,12,.12) 40%,rgba(2,8,12,.78));
+}
+.eco-content {
+  position:absolute;
   z-index:2;
-  background:linear-gradient(90deg,#080b09,#34382c 45%,#090c09);
-  border-radius:42% 42% 12% 12%;
-  box-shadow:0 0 30px #000;
-}
-.gate-warrior:before {
-  content:"";
-  position:absolute;
-  width:48%;
-  aspect-ratio:1;
-  left:26%;
-  top:-17%;
-  border-radius:50%;
-  background:#28291f;
-  box-shadow:0 -9px 0 #9a7548;
-}
-.gate-warrior:after {
-  content:"";
-  position:absolute;
-  width:3px;
-  height:150%;
-  left:110%;
-  top:-22%;
-  background:linear-gradient(#d9c18b,#554329);
-  transform:rotate(5deg);
-  box-shadow:0 0 8px #d8b36b66;
-}
-.gate-warrior.left {left:12%;}
-.gate-warrior.right {right:12%; transform:scaleX(-1);}
-.gate-content {
-  position:relative;
-  z-index:4;
-  width:min(760px,88%);
+  left:50%;
+  bottom:9%;
+  transform:translateX(-50%);
+  width:min(760px,90%);
   text-align:center;
-  padding:30px 18px;
-  margin-top:5vh;
-  text-shadow:0 3px 18px #000;
+  padding:24px;
+  border:1px solid rgba(143,230,216,.22);
+  border-radius:22px;
+  background:rgba(3,14,17,.58);
+  backdrop-filter:blur(12px);
+  box-shadow:0 18px 70px #0008;
 }
-.gate-kicker {
-  color:#e3bd7d;
-  letter-spacing:4px;
-  font-size:11px;
+.eco-kicker {
+  color:#8ee9d5;
+  font-size:12px;
+  letter-spacing:.22em;
   text-transform:uppercase;
 }
-.gate-content h1 {
-  max-width:none;
-  margin:18px auto;
-  font-family:Georgia,serif;
-  font-size:clamp(34px,7vw,68px);
-  line-height:1.08;
-  letter-spacing:0;
-  color:#fff2d5;
+.eco-content h1 {
+  margin:12px 0;
+  font-size:clamp(30px,5vw,58px);
+  line-height:1.05;
 }
-.gate-content p {
-  color:#e7d9bd;
-  font-family:Georgia,serif;
-  font-size:clamp(17px,3vw,23px);
+.eco-content p {
+  color:#e1eee9;
+  font-size:clamp(14px,2vw,18px);
+  line-height:1.6;
 }
-.gate-controls {
-  display:flex;
+.eco-button {
+  display:inline-flex;
   justify-content:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:28px;
-}
-.gate-action {
+  align-items:center;
+  min-height:48px;
+  padding:12px 23px;
+  margin:8px 5px 0;
+  border:1px solid #c9f4e7;
+  border-radius:999px;
+  color:#071711;
+  background:linear-gradient(135deg,#d9fff0,#78d9c0);
+  font-weight:700;
   cursor:pointer;
-  border:1px solid #d4ae70;
-  background:#a77c43;
-  color:#fff9ec;
-  padding:13px 22px;
-  border-radius:3px;
-  font-weight:bold;
 }
-.gate-action.secondary {background:#111a16cc;}
-.gate-stage {display:none; animation:gateReveal 1s ease both;}
-.gate-stage.active {display:block;}
-.gate-stage h1 {animation:gateRise 1.3s ease both;}
-.gate-sound {
+.eco-button.secondary {
+  color:#fff;
+  background:rgba(8,24,27,.7);
+}
+.eco-top-controls {
   position:absolute;
-  z-index:5;
+  z-index:4;
   top:18px;
   right:18px;
-  border:1px solid #d4ae7088;
-  background:#10150dcc;
-  color:#fff;
+  display:flex;
+  gap:9px;
+}
+.eco-top-controls button {
+  border:1px solid #ffffff55;
   border-radius:30px;
-  padding:9px 13px;
+  padding:10px 14px;
+  color:#fff;
+  background:#071713aa;
   cursor:pointer;
 }
-.gate-skip {
-  position:absolute;
-  z-index:5;
-  top:18px;
-  left:18px;
-  border:1px solid #d4ae7088;
-  background:#10150dcc;
+#pphub-welcome-gate.entering {
+  animation:ecoPortalEnter 1.8s ease-in forwards;
+}
+@keyframes ecoPortalEnter {
+  to {opacity:0; transform:scale(1.12); filter:brightness(2);}
+}
+
+/* CENTRAL DISCOVERY HALL */
+#pphub-ecosystem-hall {
+  overflow-y:auto;
+  background:#06100f;
+}
+.hall-shade {
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg,rgba(2,8,12,.36),rgba(2,8,12,.48) 55%,rgba(2,8,12,.9));
+}
+.hall-inner {
+  position:relative;
+  z-index:2;
+  width:min(1120px,92%);
+  min-height:100%;
+  margin:auto;
+  padding:75px 0 45px;
+  text-align:center;
+}
+.hall-heading {
+  width:min(720px,100%);
+  margin:0 auto 32px;
+  padding:22px;
+  border:1px solid #b5e8d044;
+  border-radius:20px;
+  background:#061713a8;
+  backdrop-filter:blur(10px);
+}
+.hall-heading .eco-kicker {margin-bottom:10px;}
+.hall-heading h1 {
+  margin:8px 0;
+  font-size:clamp(30px,5vw,55px);
+}
+.hall-heading p {
+  color:#d7e9e2;
+  line-height:1.6;
+}
+.hall-portals {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:14px;
+  align-items:stretch;
+}
+.hall-portal {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:185px;
+  padding:20px 13px;
+  border:1px solid #9be8d477;
+  border-radius:18px;
   color:#fff;
-  border-radius:30px;
-  padding:9px 13px;
-  cursor:pointer;
+  text-decoration:none;
+  background:linear-gradient(155deg,#0b2b2ac9,#071512d9);
+  box-shadow:0 12px 35px #0007,inset 0 0 30px #5de5c411;
+  transition:transform .25s,border-color .25s,background .25s;
 }
-@keyframes gateReveal {
-  from {opacity:0; transform:translateY(18px);}
-  to {opacity:1; transform:translateY(0);}
+.hall-portal:hover,
+.hall-portal:focus-visible {
+  transform:translateY(-7px);
+  border-color:#d7fff1;
+  background:linear-gradient(155deg,#15504bcf,#071512ed);
 }
-@keyframes gateRise {
-  from {opacity:0; transform:translateY(25px);}
-  to {opacity:1; transform:translateY(0);}
+.hall-portal .portal-symbol {
+  display:block;
+  margin-bottom:13px;
+  color:#a9f5df;
+  font-size:32px;
 }
-@media(max-width:600px) {
-  .gate-arch {width:88vw; top:14%;}
-  .gate-warrior.left {left:4%;}
-  .gate-warrior.right {right:4%;}
-  .gate-warrior {bottom:14%; opacity:.9;}
-  .gate-content {margin-top:10vh;}
+.hall-portal strong {font-size:17px;}
+.hall-portal small {
+  display:block;
+  margin-top:9px;
+  color:#b8d6cb;
+  line-height:1.4;
+}
+.hall-footer {
+  margin-top:28px;
+}
+@media(max-width:850px) {
+  .hall-portals {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .hall-portal:last-child {grid-column:1 / -1;}
+}
+@media(max-width:520px) {
+  .eco-content {bottom:6%;padding:18px;}
+  .eco-top-controls {top:10px;right:10px;}
+  .hall-inner {padding-top:70px;}
+  .hall-portals {gap:10px;}
+  .hall-portal {min-height:150px;padding:15px 9px;}
+  .hall-portal strong {font-size:15px;}
 }
 @media(prefers-reduced-motion:reduce) {
-  .gate-stage,.gate-content h1 {animation:none;}
-  .gate-door {transition:none;}
+  #pphub-welcome-gate.entering {animation:none;}
+  .hall-portal {transition:none;}
 }
 
   </style>
@@ -416,56 +404,78 @@
 
 <body>
 
+
 <div id="pphub-welcome-gate" role="dialog" aria-modal="true"
-     aria-label="PP HUB welcome experience">
-  <div class="gate-scene" aria-hidden="true">
-    <div class="gate-sky"></div>
-    <div class="gate-floor"></div>
-    <div class="gate-arch"></div>
-    <div class="gate-doorway">
-      <div class="gate-door left"></div>
-      <div class="gate-door right"></div>
-    </div>
-    <div class="gate-warrior left"></div>
-    <div class="gate-warrior right"></div>
+     aria-label="PP HUB supernatural ecosystem welcome">
+  <img class="eco-scene-image"
+       src="assets/ecosystem/pphub-ecosystem-assets/welcome-gate-scene.png"
+       alt="Supernatural PP HUB dimensional entrance guarded by two guardians">
+  <div class="eco-shade"></div>
+
+  <div class="eco-top-controls">
+    <button id="gate-sound" type="button" aria-pressed="false">Sound: Off</button>
+    <button id="gate-skip" type="button">Skip intro</button>
   </div>
 
-  <button class="gate-skip" id="gate-skip" type="button">Skip intro</button>
-  <button class="gate-sound" id="gate-sound" type="button"
-          aria-pressed="false">Sound: Off</button>
+  <div class="eco-content">
+    <div class="eco-kicker">PPH_PRIVATE presents</div>
+    <h1>Welcome to your space.</h1>
+    <p>Beyond this gateway lies a connected world of discovery, technology and possibility.</p>
+    <button class="eco-button" id="gate-enter" type="button">
+      Enter the ecosystem
+    </button>
+  </div>
+</div>
 
-  <div class="gate-content">
-    <div class="gate-stage active" id="gate-stage-one">
-      <div class="gate-kicker">PPH_PRIVATE presents</div>
-      <h1>Welcome to your space.</h1>
-      <p>A place to discover, connect and begin your journey.</p>
-      <div class="gate-controls">
-        <button class="gate-action" id="gate-approach" type="button">
-          Enter the gateway
-        </button>
-      </div>
-    </div>
+<div id="pphub-ecosystem-hall" hidden aria-label="PP HUB central ecosystem hall">
+  <img class="eco-scene-image"
+       src="assets/ecosystem/pphub-ecosystem-assets/ecosystem-hall-scene.png"
+       alt="The central hall of the PP HUB supernatural ecosystem">
+  <div class="hall-shade"></div>
 
-    <div class="gate-stage" id="gate-stage-two">
-      <div class="gate-kicker">The gateway awaits</div>
-      <h1>The way is opening.</h1>
-      <p>Proceed between the guardians.</p>
-      <div class="gate-controls">
-        <button class="gate-action" id="gate-open" type="button">
-          Open the gate
-        </button>
-      </div>
-    </div>
-
-    <div class="gate-stage" id="gate-stage-three">
-      <div class="gate-kicker">The central hall</div>
-      <h1>Your journey begins here.</h1>
+  <div class="hall-inner">
+    <div class="hall-heading">
+      <div class="eco-kicker">You have entered the ecosystem</div>
+      <h1>PP HUB Central Hall</h1>
       <p>Please kindly click on any of the divisions to begin your journey.</p>
-      <div class="gate-controls">
-        <button class="gate-action" id="gate-enter" type="button">
-          Enter Discovery Gallery
-        </button>
-      </div>
+    </div>
+
+    <div class="hall-portals">
+      <a class="hall-portal" href="#divisions">
+        <span class="portal-symbol">✧</span>
+        <strong>Commerce</strong>
+        <small>Discover · Shop · Sell · Affiliate</small>
+      </a>
+
+      <a class="hall-portal" href="#projects">
+        <span class="portal-symbol">◎</span>
+        <strong>World Atlas</strong>
+        <small>Explore · Discover · Learn</small>
+      </a>
+
+      <a class="hall-portal" href="#divisions">
+        <span class="portal-symbol">◇</span>
+        <strong>SmartPay</strong>
+        <small>Pay · Receive · Manage</small>
+      </a>
+
+      <a class="hall-portal" href="#divisions">
+        <span class="portal-symbol">♫</span>
+        <strong>Digital Media</strong>
+        <small>Watch · Listen · Create</small>
+      </a>
+
+      <a class="hall-portal" href="#divisions">
+        <span class="portal-symbol">⌘</span>
+        <strong>PP Store</strong>
+        <small>Apps · Tools · Resources</small>
+      </a>
+    </div>
+
+    <div class="hall-footer">
+      <button class="eco-button secondary" id="hall-explore" type="button">
+        Explore the existing PP HUB website
+      </button>
     </div>
   </div>
 </div>
@@ -626,49 +636,38 @@
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 
+
   (() => {
     const gate = document.getElementById("pphub-welcome-gate");
-    if (!gate) return;
+    const hall = document.getElementById("pphub-ecosystem-hall");
+    if (!gate || !hall) return;
 
-    const stages = [
-      document.getElementById("gate-stage-one"),
-      document.getElementById("gate-stage-two"),
-      document.getElementById("gate-stage-three")
-    ];
+    function enterHall() {
+      if (gate.hidden) return;
+      gate.classList.add("entering");
 
-    function showStage(index) {
-      stages.forEach((stage, i) => {
-        stage.classList.toggle("active", i === index);
-      });
-    }
-
-    document.getElementById("gate-approach").addEventListener("click", () => {
-      showStage(1);
-    });
-
-    document.getElementById("gate-open").addEventListener("click", () => {
-      gate.classList.add("opening");
-      window.setTimeout(() => showStage(2), 1700);
-    });
-
-    function enterGallery() {
-      gate.style.opacity = "0";
-      gate.style.transition = "opacity 1.2s ease";
       window.setTimeout(() => {
         gate.hidden = true;
+        hall.hidden = false;
         document.body.style.overflow = "";
-      }, 1250);
+      }, 1500);
     }
 
-    document.getElementById("gate-enter").addEventListener("click", enterGallery);
-    document.getElementById("gate-skip").addEventListener("click", enterGallery);
+    document.getElementById("gate-enter").addEventListener("click", enterHall);
+    document.getElementById("gate-skip").addEventListener("click", enterHall);
 
     document.getElementById("gate-sound").addEventListener("click", event => {
       const button = event.currentTarget;
       const enabled = button.getAttribute("aria-pressed") === "true";
       button.setAttribute("aria-pressed", String(!enabled));
       button.textContent = enabled ? "Sound: Off" : "Sound: On";
-      // Audio will be connected when approved sound assets are added.
+      // Sound assets and playback will be added after visual approval.
+    });
+
+    document.getElementById("hall-explore").addEventListener("click", () => {
+      hall.hidden = true;
+      document.body.style.overflow = "";
+      document.getElementById("divisions").scrollIntoView({behavior:"smooth"});
     });
 
     document.body.style.overflow = "hidden";
